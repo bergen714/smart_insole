@@ -14,12 +14,12 @@
 This project aims to design a PCB for smart insoles that provide vibration feedback based on sensory input from the user's steps. The PCB design in KiCad is complete, and the next steps are to assemble the board and write the microcontroller firmware.
 
 ```mermaid
-flowchart LR
-    A["8 FSR sensors"] --> B["Voltage dividers<br/>and RC filters"]
-    B --> C["ADS7828<br/>ADC"]
-    C -->|I2C| D["XIAO<br/>ESP32-S3"]
-    D -->|PWM| E["2x DRV8835<br/>motor drivers"]
-    E --> F["4 vibration<br/>motors"]
+flowchart TD
+    A["8 FSR sensors"] --> B["Voltage dividers and RC filters"]
+    B --> C["ADS7828 ADC"]
+    C -->|I2C| D["XIAO ESP32-S3"]
+    D -->|PWM| E["2x DRV8835 motor drivers"]
+    E --> F["4 vibration motors"]
 ```
 
 ### Project status
