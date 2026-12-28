@@ -74,6 +74,19 @@ which gives **1.6 kHz** with our 10 kΩ resistors and 10 nF capacitors.
 
 #### Sensor enable
 
-The data acquisition can also be turned on and off based on the enable signal coming from the MCU. The transistor is an NMOS transistor, so when it receives an ON/1 signal, the transistor will short the GND and the rest of the channels.
+The data acquisition can also be turned on and off based on the enable signal coming from the MCU. The transistor is an NMOS transistor, so when it receives an ON/1 signal, the transistor will short GND to the rest of the channels.
 
 The R19 100k resistor is a pull-down resistor to avoid uncertain states, which makes the default state **OFF** by connecting to GND. It stops the MOSFET from floating.
+
+### 2. ADC and Microcontroller
+
+After filtering the voltage readings from each channel, we feed them to the analog-to-digital (ADC) converter to digitize them. We power the logic in the ADC IC with 3.3V. The REF pin on the ADC sets the IC's measurement scale. In the datasheet, it is preset to 2.5V. However, since our sampling range goes up to 3.3V, we have to connect it to a 3.3V reference. The COM is connected to GND, so each channel's reading so measured with respect to ground.
+
+reading = ((V_channel - V_com)/V_ref) * 4096
+
+The ADC and the MCU use I2C to transfer data. At first, I planned to use 16 channels, which required 2 ADCs. To make that work, I assigned the ICs two different addresses, 00 and 01, using pins A1 and A0.
+
+In I2C communication, the lines can only be pulled down during data transfer, so to avoid uncertain states, pull-up resistors pull the lines to 3.3V.
+The SCL line carries the address of the chip that the MCU is going to sample from to other slaves. In this case, there is only one possibility: the ADC with address 00. The SDA line carries the data from the ADC to the MCU.
+
+The MCU is connected to 4 different motor driver chips. It sends signals to the drivers based on the ADC output. The MCU also supplies the 3.3V source that powers the logic of the other ICs on the circuit. Finally, it controls the data acquisition logic covered in the sensors section above with the D9/GPIO8 pin.
