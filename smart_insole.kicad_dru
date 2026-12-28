@@ -1,0 +1,4 @@
+(version 1)
+(rule "Mounting hole screw head clearance"
+	(condition "A.memberOfFootprint('H*')")
+	(constraint hole_clearance (min 1.4mm)))
