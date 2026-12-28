@@ -80,6 +80,9 @@ The R19 100k resistor is a pull-down resistor to avoid uncertain states, which m
 
 ### 2. ADC and Microcontroller
 
+<img width="1469" height="1171" alt="adc_mcu_schematic" src="https://github.com/user-attachments/assets/7a1c0ec9-7acb-4ec7-87b2-8b306caf1696" />
+
+
 After filtering the voltage readings from each channel, we feed them to the analog-to-digital (ADC) converter to digitize them. We power the logic in the ADC IC with 3.3V. The REF pin on the ADC sets the IC's measurement scale. In the datasheet, it is preset to 2.5V. However, since our sampling range goes up to 3.3V, we have to connect it to a 3.3V reference. The COM is connected to GND, so each channel's reading so measured with respect to ground.
 
 reading = ((V_channel - V_com)/V_ref) * 4096
